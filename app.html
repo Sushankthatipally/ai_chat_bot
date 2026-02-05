@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-AI Chat Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      <h1>ChatHub</h1>
+      <button class="sidebar-toggle" id="sidebarToggle"></button>
+    </div>
+
+    <nav class="nav-menu">
+      <button class="nav-item active" data-mode="all-in-one" onclick="showMultiView()">
+        <span class="nav-icon"></span>
+        <span class="nav-text">All-In-One</span>
+      </button>
+
+      <div class="layout-options" id="layoutOptions">
+        <button class="layout-btn active" data-layout="2" title="2 columns"></button>
+        <button class="layout-btn" data-layout="3" title="3 columns"></button>
+        <button class="layout-btn" data-layout="4" title="2x2 grid"></button>
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="nav-item" data-bot="chatgpt" onclick="showSingleBot('chatgpt')">
+        <span class="nav-icon"></span>
+        <span class="nav-text">ChatGPT</span>
+      </button>
+
+      <button class="nav-item" data-bot="gemini" onclick="showSingleBot('gemini')">
+        <span class="nav-icon"></span>
+        <span class="nav-text">Gemini</span>
+      </button>
+
+      <button class="nav-item" data-bot="claude" onclick="showSingleBot('claude')">
+        <span class="nav-icon"></span>
+        <span class="nav-text">Claude</span>
+      </button>
+
+      <button class="nav-item" data-bot="deepseek" onclick="showSingleBot('deepseek')">
+        <span class="nav-icon"></span>
+        <span class="nav-text">DeepSeek</span>
+      </button>
+
+      <button class="nav-item" data-bot="copilot" onclick="showSingleBot('copilot')">
+        <span class="nav-icon"></span>
+        <span class="nav-text">Copilot</span>
+      </button>
+
+      <div class="divider"></div>
+      
+      <button class="nav-item" onclick="openBotSelector()">
+        <span class="nav-icon"></span>
+        <span class="nav-text">Select Bots</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="settings-btn" id="settingsBtn">
+        <span></span>
+        <span class="nav-text">Settings</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- All-in-One View -->
+    <div class="multi-view" id="multiView">
+      <div class="chat-container layout-2" id="chatContainer">
+        <!-- Panels will be dynamically generated -->
+      </div>
+      
+      <!-- Unified Prompt Bar -->
+      <div class="unified-prompt-bar" id="unifiedPromptBar">
+        <div class="prompt-input-wrapper">
+          <textarea 
+            id="unifiedPromptInput" 
+            placeholder="Send a message to all AI chatbots..."
+            rows="1"
+          ></textarea>
+          <button class="debug-toggle-btn" id="debugToggleBtn" title="Toggle send debug">
+            Debug
+          </button>
+          <button class="send-all-btn" id="sendAllBtn" title="Send to All">
+            <span></span>
+            <span class="btn-text">Send to All</span>
+          </button>
+        </div>
+        <div class="prompt-status" id="promptStatus"></div>
+      </div>
+    </div>
+
+    <!-- Single Bot View (hidden by default) -->
+    <div class="single-view hidden" id="singleView">
+      <iframe class="single-frame" id="singleFrame"></iframe>
+    </div>
+  </main>
+
+  <!-- Bot Selector Modal -->
+  <div class="modal hidden" id="botSelectorModal">
+    <div class="modal-content bot-selector-content">
+      <h2>Select AI Bots to Display</h2>
+      <div class="bot-grid">
+        <label class="bot-option">
+          <input type="checkbox" value="chatgpt" id="check-chatgpt" checked>
+          <span class="bot-card chatgpt-bg">
+            <span class="bot-icon"></span>
+            <span>ChatGPT</span>
+          </span>
+        </label>
+        <label class="bot-option">
+          <input type="checkbox" value="gemini" id="check-gemini" checked>
+          <span class="bot-card gemini-bg">
+            <span class="bot-icon"></span>
+            <span>Gemini</span>
+          </span>
+        </label>
+        <label class="bot-option">
+          <input type="checkbox" value="claude" id="check-claude">
+          <span class="bot-card claude-bg">
+            <span class="bot-icon"></span>
+            <span>Claude</span>
+          </span>
+        </label>
+        <label class="bot-option">
+          <input type="checkbox" value="deepseek" id="check-deepseek">
+          <span class="bot-card deepseek-bg">
+            <span class="bot-icon"></span>
+            <span>DeepSeek</span>
+          </span>
+        </label>
+        <label class="bot-option">
+          <input type="checkbox" value="copilot" id="check-copilot">
+          <span class="bot-card copilot-bg">
+            <span class="bot-icon"></span>
+            <span>Copilot</span>
+          </span>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="applyBotSelection()">Apply</button>
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Debug Overlay -->
+  <div class="debug-overlay hidden" id="debugOverlay">
+    <div class="debug-header">
+      <span>Send Debug</span>
+      <div class="debug-actions">
+        <button class="debug-btn" id="debugClearBtn" title="Clear">Clear</button>
+        <button class="debug-btn" id="debugCloseBtn" title="Close">Close</button>
+      </div>
+    </div>
+    <div class="debug-body" id="debugBody"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

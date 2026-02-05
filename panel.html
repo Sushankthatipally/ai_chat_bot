@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-AI Chat Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      <h1>Multi-AI Chat Hub</h1>
+    </div>
+    <div class="header-actions">
+      <button id="refreshAllBtn" class="icon-btn" title="Refresh All Tabs">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+      </button>
+      <button id="settingsBtn" class="icon-btn" title="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1m17.4-5.4l-4.2 4.2m-2.4 2.4l-4.2 4.2m0-11.6l4.2 4.2m2.4 2.4l4.2 4.2"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- AI Selection & Status Panel -->
+  <div class="ai-selector">
+    <label class="ai-toggle">
+      <input type="checkbox" id="toggleChatGPT" checked>
+      <span class="toggle-label chatgpt">
+        <span class="ai-icon"></span> ChatGPT
+        <span class="status-dot" data-ai="chatgpt"></span>
+      </span>
+    </label>
+    <label class="ai-toggle">
+      <input type="checkbox" id="toggleGemini" checked>
+      <span class="toggle-label gemini">
+        <span class="ai-icon"></span> Gemini
+        <span class="status-dot" data-ai="gemini"></span>
+      </span>
+    </label>
+    <label class="ai-toggle">
+      <input type="checkbox" id="toggleClaude">
+      <span class="toggle-label claude">
+        <span class="ai-icon"></span> Claude
+        <span class="status-dot" data-ai="claude"></span>
+      </span>
+    </label>
+    <label class="ai-toggle">
+      <input type="checkbox" id="toggleCopilot">
+      <span class="toggle-label copilot">
+        <span class="ai-icon"></span> Copilot
+        <span class="status-dot" data-ai="copilot"></span>
+      </span>
+    </label>
+  </div>
+
+  <!-- Instructions Section -->
+  <div class="instructions-panel">
+    <div class="instruction-card">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h3>Open AI Tabs</h3>
+        <p>Click the buttons below to open each AI in a new tab</p>
+      </div>
+    </div>
+    <div class="instruction-card">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h3>Login to AIs</h3>
+        <p>Make sure you're logged into each AI service</p>
+      </div>
+    </div>
+    <div class="instruction-card">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h3>Send Prompts</h3>
+        <p>Type your prompt below and send to all enabled AIs</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Tabs Manager -->
+  <div class="tabs-manager">
+    <h2>AI Tabs</h2>
+    <div class="tabs-grid">
+      <div class="tab-card" data-ai="chatgpt">
+        <div class="tab-header chatgpt-header">
+          <span class="tab-icon"></span>
+          <span class="tab-name">ChatGPT</span>
+          <span class="tab-status" id="statusChatGPT">Not Opened</span>
+        </div>
+        <div class="tab-actions">
+          <button class="btn-primary open-tab-btn" data-ai="chatgpt" data-url="https://chatgpt.com">
+            Open Tab
+          </button>
+          <button class="btn-secondary focus-tab-btn" data-ai="chatgpt" disabled>
+            Focus Tab
+          </button>
+        </div>
+      </div>
+
+      <div class="tab-card" data-ai="gemini">
+        <div class="tab-header gemini-header">
+          <span class="tab-icon"></span>
+          <span class="tab-name">Gemini</span>
+          <span class="tab-status" id="statusGemini">Not Opened</span>
+        </div>
+        <div class="tab-actions">
+          <button class="btn-primary open-tab-btn" data-ai="gemini" data-url="https://gemini.google.com">
+            Open Tab
+          </button>
+          <button class="btn-secondary focus-tab-btn" data-ai="gemini" disabled>
+            Focus Tab
+          </button>
+        </div>
+      </div>
+
+      <div class="tab-card" data-ai="claude">
+        <div class="tab-header claude-header">
+          <span class="tab-icon"></span>
+          <span class="tab-name">Claude</span>
+          <span class="tab-status" id="statusClaude">Not Opened</span>
+        </div>
+        <div class="tab-actions">
+          <button class="btn-primary open-tab-btn" data-ai="claude" data-url="https://claude.ai/new">
+            Open Tab
+          </button>
+          <button class="btn-secondary focus-tab-btn" data-ai="claude" disabled>
+            Focus Tab
+          </button>
+        </div>
+      </div>
+
+      <div class="tab-card" data-ai="copilot">
+        <div class="tab-header copilot-header">
+          <span class="tab-icon"></span>
+          <span class="tab-name">Copilot</span>
+          <span class="tab-status" id="statusCopilot">Not Opened</span>
+        </div>
+        <div class="tab-actions">
+          <button class="btn-primary open-tab-btn" data-ai="copilot" data-url="https://copilot.microsoft.com">
+            Open Tab
+          </button>
+          <button class="btn-secondary focus-tab-btn" data-ai="copilot" disabled>
+            Focus Tab
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bulk-actions">
+      <button id="openAllBtn" class="btn-large btn-primary">
+         Open All Selected AI Tabs
+      </button>
+      <button id="closeAllBtn" class="btn-large btn-danger">
+         Close All AI Tabs
+      </button>
+    </div>
+  </div>
+
+  <!-- Input Controls -->
+  <div class="controls">
+    <div class="input-wrapper">
+      <textarea 
+        id="promptInput" 
+        placeholder="Enter your prompt here... (Shift+Enter for new line)"
+        rows="3"
+      ></textarea>
+      <div class="input-actions">
+        <span class="char-count" id="charCount">0</span>
+        <button id="clearBtn" class="action-btn clear-btn" title="Clear">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <button id="sendBtn" class="send-btn">
+      <span class="send-text">Send to All Active AIs</span>
+      <svg class="send-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal hidden" id="settingsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="close-modal" id="closeSettings"></button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label>Theme</label>
+          <select id="themeSelect">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="system">System</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="autoSend">
+            Auto-send on Enter
+          </label>
+        </div>
+        <div class="setting-group">
+          <label>
+            <input type="checkbox" id="autoClickSend" checked>
+            Auto-click Send buttons in AI tabs
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="panel.js"></script>
+</body>
+</html>
